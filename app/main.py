@@ -1,7 +1,9 @@
 from fastapi import FastAPI
-from repositories.product_repository import ProductRepository
+from fastapi.middleware.cors import CORSMiddleware
+from app.repositories.product_repository import ProductRepository
 
 app = FastAPI()
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 repo = ProductRepository()
 
 
